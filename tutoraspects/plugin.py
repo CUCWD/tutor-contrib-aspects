@@ -53,7 +53,7 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # Turning on this flag will store personally identifiable information
         # in the ClickHouse database. Make sure that you understand the legal
         # consequences of data storage and privacy before turning this on!
-        ("ASPECTS_ENABLE_PII", False),
+        ("ASPECTS_ENABLE_PII", True),
         ("ASPECTS_ENABLE_EVENT_BUS_CONSUMER", False),
         ("ASPECTS_ENABLE_EVENT_BUS_PRODUCER", False),
         ("ASPECTS_EVENT_BUS_CONSUMER_REPLICAS", 1),

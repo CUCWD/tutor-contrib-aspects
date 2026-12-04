@@ -1,9 +1,12 @@
 authlib  # OAuth2
+# Match Superset 4.1.1; newer Authlib releases can otherwise upgrade this incompatibly.
+cryptography>=42.0.4,<43
 clickhouse-connect>0.8,<1.0
 openedx-atlas
 ruamel-yaml==0.18.10
 sentry-sdk[flask]
 urllib3>=2,<3
 shandy-sqlfmt[jinjafmt]>=0.24,<0.25
-gevent # Used to improve celery worker performance on I/O tasks
+# Pin to a release with Python 3.10 wheels for both ARM64 and x86-64.
+gevent==25.9.1 # Used to improve celery worker performance on I/O tasks
 mysqlclient==2.1.0

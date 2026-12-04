@@ -18,9 +18,10 @@ git config --global --add safe.directory '*'
 MOUNTED=false
 if [ -d "aspects-dbt/.git" ]; then
   current_branch=$(git -C aspects-dbt/ branch --show-current)
-  current_repo=$(git -C aspects-dbt/ config --get remote.origin.url)
   if [ ! -f "aspects-dbt/.git/shallow" ]; then
     MOUNTED=true
+  else
+    current_repo=$(git -C aspects-dbt/ config --get remote.origin.url || true)
   fi
 fi
 
