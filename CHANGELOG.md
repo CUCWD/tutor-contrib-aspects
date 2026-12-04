@@ -5,6 +5,58 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.0.3.1 - 2026-12-03
+
+### Breaking Changes
+
+- Make Vector 0.50.0 the default xAPI pipeline. New installations use the
+  `openedx` database, while Ralph remains available through explicit
+  configuration. Replace `ASPECTS_VECTOR_RAW_XAPI_TABLE` with
+  `ASPECTS_RAW_XAPI_TABLE` ([`2b521df`](https://github.com/CUCWD/tutor-contrib-aspects/commit/2b521df720f646649708ad5ad8630586a0d91a9a),
+  [`f949a2c`](https://github.com/CUCWD/tutor-contrib-aspects/commit/f949a2c07a29ba2af2315899be80a3c7b2112e9d)).
+- Store Alembic state in an explicit migration database so switching between
+  Ralph and Vector does not cause migrations to run again. Create the Ralph
+  and Vector databases independently and grant each service access to its
+  required source and downstream tables ([`ffc19f0`](https://github.com/CUCWD/tutor-contrib-aspects/commit/ffc19f0cdb5a0132a99d75d4643dfa997ca24ff1)).
+- Enable `ASPECTS_ENABLE_PII` by default so learner identifiers required by
+  reporting models and dashboards are retained on new installations.
+
+### Changes
+
+- Load demo xAPI data through Vector, update its configuration for concurrent
+  workers, and upgrade `xapi-db-load` to v3.2.1
+  ([`113a75a`](https://github.com/CUCWD/tutor-contrib-aspects/commit/113a75ae70936e1cb5462a7e4ac8d4c2146c5f45),
+  [`a3860d1`](https://github.com/CUCWD/tutor-contrib-aspects/commit/a3860d1a70ca0d51704c11ec6cef615701fe94c4)).
+- Disable event-routing batching by default for the Vector pipeline
+  ([`68a53c7`](https://github.com/CUCWD/tutor-contrib-aspects/commit/68a53c7c07aef4ee8108039fa8ae30a7aa65dcf2)).
+- Install the Aspects image dependencies with `uv`, use a shallow dbt clone,
+  and support mounting a local `aspects-dbt` checkout into dbt jobs regardless
+  of the checkout's Git remote names.
+- Use the CUCWD `aspects-dbt` fork and the `v6.1.0.1-skilredi` release by
+  default so Ulmo deployments include the backported video-segment fixes
+  ([`03d686a`](https://github.com/CUCWD/tutor-contrib-aspects/commit/03d686aa8d7e99dbc3fbd59fdefe7382463ba4f5)).
+- Pin Superset's `cryptography` dependency to the version range supported by
+  Superset 4.1.1 and pin `gevent` to a release with Python 3.10 wheels for
+  ARM64 and x86-64.
+
+### Bug Fixes
+
+- Only create autoscaling configuration for Ralph and Superset services when
+  those services are enabled ([`24bdd97`](https://github.com/CUCWD/tutor-contrib-aspects/commit/24bdd9777f888b08f0a395abe7761bca2581f20d)).
+- Pass the selected xAPI database to the event-sink ClickHouse backend
+  ([`533c321`](https://github.com/CUCWD/tutor-contrib-aspects/commit/533c32177d2b384562ca79b2b0b5f101130cbf70)).
+- Correct the ClickHouse reporting URL
+  ([`c99ffa3`](https://github.com/CUCWD/tutor-contrib-aspects/commit/c99ffa37d23651b29ad1bc5d741c5ad522fee86a)).
+- Update the Vector migrations and ClickHouse grants so clean installations
+  can use a Vector xAPI database independently from Ralph.
+- When Vector is enabled, disable only the previously configured internal
+  Ralph xAPI route and clear the event-routing caches so events continue to
+  flow through the Vector pipeline without affecting other LRS routes.
+
+---
+
+**Detailed Changes**: [24bdd977...03d686aa](https://github.com/CUCWD/tutor-contrib-aspects/compare/a46fdae6ddd9d300a1f62d9f53ffb69a29cd397f...03d686aa8d7e99dbc3fbd59fdefe7382463ba4f5)
+
 ## v3.0.3 - 2026-02-12
 
 ### v3.0.3 (2026-02-12)
