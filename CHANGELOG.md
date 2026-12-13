@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.0.3.3 - 2026-12-13
+
+### Bug Fixes
+
+- Explicitly configure the Kubernetes Vector container to load the mounted
+  `/etc/vector/vector.toml` instead of the default demo YAML, enabling the
+  configured Aspects ingestion pipeline. Backport the configuration-selection
+  fix from upstream [`c37c6bb`](https://github.com/openedx/tutor-contrib-aspects/commit/c37c6bb928c1fc785ef251ba97716a944a430a20)
+  without the aggregator architecture changes.
+
 ## v3.0.3.2 - 2026-12-13
 
 ### Changes
