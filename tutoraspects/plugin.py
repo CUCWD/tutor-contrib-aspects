@@ -179,6 +179,11 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         ("ASPECTS_DOCKER_HOST_SOCK_PATH", "/var/run/docker.sock"),
         ("ASPECTS_VECTOR_STORE_TRACKING_LOGS", False),
         ("ASPECTS_VECTOR_STORE_XAPI", True),
+        ("ASPECTS_XAPI_S3_BUCKET", ""),
+        ("ASPECTS_XAPI_S3_REGION", "us-east-1"),
+        ("ASPECTS_XAPI_S3_ENDPOINT", ""),
+        ("ASPECTS_XAPI_S3_SINK_MAX_EVENTS", "10000"),
+        ("ASPECTS_XAPI_S3_SINK_TIMEOUT_SECS", "600"),
         ("ASPECTS_VECTOR_DATABASE", "openedx"),
         ("ASPECTS_VECTOR_RAW_TRACKING_LOGS_TABLE", "_tracking"),
         ("ASPECTS_DATA_TTL_EXPRESSION", "toDateTime(emission_time) + INTERVAL 1 YEAR"),
@@ -436,6 +441,9 @@ hooks.Filters.CONFIG_UNIQUE.add_items(
         # CMS user is used by CMS to insert into event sink tables
         ("ASPECTS_CLICKHOUSE_CMS_USER", "ch_cms"),
         ("ASPECTS_CLICKHOUSE_CMS_PASSWORD", "{{ 24|random_string }}"),
+        # S3 vector event sink
+        ("ASPECTS_XAPI_S3_ACCESS_KEY", ""),
+        ("ASPECTS_XAPI_S3_SECRET_KEY", ""),
         ######################
         # ClickHouse Settings
         ("CLICKHOUSE_ADMIN_USER", "ch_admin"),

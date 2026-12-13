@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.0.3.2 - 2026-12-13
+
+### Changes
+
+- Add an optional Vector S3 sink for gzip-compressed JSON xAPI events with
+  configurable bucket, region, endpoint, credentials, and batch limits.
+- Enable configuration watching and info-level logging for local Vector.
+- Document why the xAPI event-transformer backend must remain enabled when
+  using Vector without Ralph, and link the Aspects 4.0 S3 backfill flow.
+
+---
+
+**Detailed Changes**: [8bbf9287...9e5cc162](https://github.com/CUCWD/tutor-contrib-aspects/compare/8bbf9287...9e5cc162)
+
 ## v3.0.3.1 - 2026-12-03
 
 ### Breaking Changes
