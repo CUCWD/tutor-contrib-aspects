@@ -504,6 +504,8 @@ spec:
       containers:
         - name: vector
           image: {{ DOCKER_IMAGE_VECTOR }}
+          command: ["vector"]
+          args: ["--config", "/etc/vector/vector.toml"]
           env:
             - name: VECTOR_SELF_NODE_NAME
               valueFrom:
